@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Password Manager</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+  <header class="app-header">
+    <h1>Password Manager</h1>
+    <p class="subtitle">Simple, local, and private — your passwords are stored in your browser only.</p>
+  </header>
+
+  <main class="app-main">
+    <section class="left">
+      <form id="entry-form" class="card">
+        <h2 class="card-title">Add / Update Entry</h2>
+        <label for="label">Label</label>
+        <input type="text" id="label" placeholder="e.g. example.com or GitHub" required />
+
+        <label for="password">Password</label>
+        <div class="password-row">
+          <input type="text" id="password" placeholder="Enter password or generate one" required />
+          <button id="copy-field-btn" class="icon-btn" type="button" title="Copy password">Copy</button>
+        </div>
+
+        <button class="button" type="submit">Save Entry</button>
+      </form>
+
+      <section id="entries" class="card entries-list" aria-live="polite"></section>
+    </section>
+
+    <aside class="right card" id="generator-settings">
+      <h2 class="card-title">Password Generator</h2>
+      <div class="grid">
+        <label class="field">
+          Length
+          <input type="number" id="length" min="6" max="64" value="12" />
+        </label>
+
+        <label class="checkbox"><input type="checkbox" id="uppercase" checked /> Uppercase</label>
+        <label class="checkbox"><input type="checkbox" id="lowercase" checked /> Lowercase</label>
+        <label class="checkbox"><input type="checkbox" id="numbers" checked /> Numbers</label>
+        <label class="checkbox"><input type="checkbox" id="symbols" /> Symbols</label>
+      </div>
+
+      <div class="generator-actions">
+        <button class="button" id="generate-btn" type="button">Generate</button>
+        <div id="generated-password" class="generated" aria-live="polite"></div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#9aa6b2;
+  --accent:#7c5cff;
+  --accent-2:#3ddc97;
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+:root {
+  --bg: #0f1724;
+  --card: #0b1220;
+  --muted: #9aa6b2;
+  --accent: #7c5cff;
+  --accent-2: #3ddc97;
+  --glass: rgba(255,255,255,0.03);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: Inter, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg, #071127 0%, #0b1830 100%);
+  color: #e6eef8;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+#app {
+  width: 100%;
+  max-width: 980px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.2px;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 18px;
+  align-items: start;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--card), #09101a);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 6px 30px rgba(5, 8, 17, 0.6);
+}
+
+.card-title {
+  margin: 0 0 12px 0;
+  font-size: 1.05rem;
+}
+
+label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: var(--glass);
+  color: inherit;
+}
+
+.password-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.password-row input {
+  flex: 1;
+}
+
+.button {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--accent), #5b8bff);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.button:hover {
+  filter: brightness(1.05);
+}
+
+.icon-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.field input {
+  width: 100%;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.generator-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.generated {
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.entries-list {
+  margin-top: 16px;
+  max-height: 60vh;
+  overflow: auto;
+  padding: 12px;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  margin-bottom: 10px;
+}
+
+.entry-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.entry-details strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.entry-details .meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+.entry-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: 12px;
+}
+
+.small-btn {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.show-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+}
+
+.copy-btn {
+  background: linear-gradient(90deg, var(--accent-2), #36c197);
+  color: #042018;
+}
+
+.edit-btn {
+  background: #223447;
+  color: #aee1ff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+.delete-btn {
+  background: #ff6b6b;
+  color: white;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+@media (max-width: 860px) {
+  .app-main {
+    grid-template-columns: 1fr;
+  }
+  .right {
+    order: 2;
+  }
+  .left {
+    order: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    transition: all 180ms ease;
+  }
+}
